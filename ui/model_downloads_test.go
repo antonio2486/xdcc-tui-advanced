@@ -145,7 +145,8 @@ func newModelWithResults(t *testing.T, starter *fakeStarter) Model {
 }
 
 func ensureScreen(m Model, want string) Model {
-	if m.Screen() != want {
+	// The tab cycle has three tabs (search, downloads, servers).
+	for i := 0; i < 3 && m.Screen() != want; i++ {
 		m, _ = sendKey(m, tea.KeyMsg{Type: tea.KeyTab})
 	}
 	return m
@@ -448,7 +449,7 @@ func TestDownloadQuitConfirmation(t *testing.T) {
 	}
 }
 
-func TestTabSwitchesBetweenSearchAndDownloads(t *testing.T) {
+func TestTabCyclesWithoutPool(t *testing.T) {
 	starter := &fakeStarter{}
 	m := newModelWithResults(t, starter)
 
@@ -460,7 +461,11 @@ func TestTabSwitchesBetweenSearchAndDownloads(t *testing.T) {
 		t.Fatalf("Screen() after first Tab = %q, want %q", m.Screen(), "downloads")
 	}
 	m, _ = sendKey(m, tea.KeyMsg{Type: tea.KeyTab})
+	if m.Screen() != "servers" {
+		t.Fatalf("Screen() after second Tab = %q, want %q", m.Screen(), "servers")
+	}
+	m, _ = sendKey(m, tea.KeyMsg{Type: tea.KeyTab})
 	if m.Screen() != "search" {
-		t.Fatalf("Screen() after second Tab = %q, want %q", m.Screen(), "search")
+		t.Fatalf("Screen() after third Tab = %q, want %q", m.Screen(), "search")
 	}
 }

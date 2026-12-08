@@ -450,7 +450,7 @@ func (m Model) serversView(w int) string {
 	var b strings.Builder
 	b.WriteString("\n")
 	if m.cfg.Pool == nil {
-		b.WriteString(theme.Dim.Render("No connection manager: downloads open their own connection.") + "\n")
+		b.WriteString(theme.Dim.Render("No servers and no connections: the connection manager is off, so each download opens its own connection.") + "\n")
 		return b.String()
 	}
 	if m.srv.editing {

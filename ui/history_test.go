@@ -107,7 +107,7 @@ func TestShiftTabCyclesBackwards(t *testing.T) {
 	}
 	m = New(Config{Search: func([]string) (*search.Result, error) { return &search.Result{}, nil }})
 	m, _ = sendKey(m, tea.KeyMsg{Type: tea.KeyShiftTab})
-	if m.Screen() != "downloads" {
-		t.Fatalf("shift+tab without pool: %q", m.Screen())
+	if m.Screen() != "servers" {
+		t.Fatalf("shift+tab without pool: %q, want servers", m.Screen())
 	}
 }

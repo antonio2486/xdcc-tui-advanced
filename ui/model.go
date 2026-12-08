@@ -269,9 +269,6 @@ func (m Model) onKey(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.screen = screenMain
 		default:
 			m.screen = screenServers
-			if m.cfg.Pool == nil {
-				m.screen = screenDownloads
-			}
 		}
 		return m, nil
 	}
@@ -281,9 +278,6 @@ func (m Model) onKey(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 		switch m.screen {
 		case screenDownloads, screenHistory:
 			m.screen = screenServers
-			if m.cfg.Pool == nil {
-				m.screen = screenMain // no servers tab without a pool
-			}
 		case screenServers:
 			m.screen = screenMain
 		default:
