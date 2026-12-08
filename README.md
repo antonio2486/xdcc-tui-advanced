@@ -1,4 +1,4 @@
-# XDCC Search TUI
+# XDCC TUI Advanced
 
 A fork of [ostafen/xdcc-cli](https://github.com/ostafen/xdcc-cli): search files on XDCC indexes and download them from IRC bots, now with an interactive terminal interface. It is based on the [goirc](https://github.com/fluffle/goirc) library and [Charm](https://charm.sh) (Bubble Tea, Lip Gloss).
 
@@ -15,8 +15,8 @@ A fork of [ostafen/xdcc-cli](https://github.com/ostafen/xdcc-cli): search files 
 With Go 1.24 or later:
 
 ```bash
-git clone https://github.com/antonio2486/xdcc-search-tui.git
-cd xdcc-search-tui
+git clone https://github.com/antonio2486/xdcc-tui-advanced.git
+cd xdcc-tui-advanced
 make # this will output a bin/xdcc executable
 ```
 

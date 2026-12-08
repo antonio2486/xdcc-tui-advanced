@@ -1,4 +1,4 @@
-# XDCC Search TUI — User guide
+# XDCC TUI Advanced — User guide
 
 ## Build
 
