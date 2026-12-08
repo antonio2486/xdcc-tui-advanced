@@ -1,59 +1,41 @@
-<!--
-  Title: xdcc-cli
-  Description: A command line tool for xdcc file search and retrival.
-  Author: ostafen
+# XDCC Search TUI
 
- <meta name="google-site-verification" content="4Rjg8YnufgHBYdLu-gAUsmJasHk03XKYhUXtRMNZdsk" />
--->
+A fork of [ostafen/xdcc-cli](https://github.com/ostafen/xdcc-cli): search files on XDCC indexes and download them from IRC bots, now with an interactive terminal interface. It is based on the [goirc](https://github.com/fluffle/goirc) library and [Charm](https://charm.sh) (Bubble Tea, Lip Gloss).
 
-# XDCC Command Line Tools
-
-This project provides a simple command line tool which allow you to perform search and retrieval of files on the IRC network through the XDCC protocol. It is based on the popular [goirc](https://github.com/fluffle/goirc) library.
-
-
-## Features
-- File search from multiple search engines.
-- It allows to download multiple files at the same time.
+## What's new in this fork
+- **TUI** (`xdcc` or `xdcc ui`): search, live filter, sources per file, downloads with progress bars, all in one screen.
+- **Downloads**: resume from `.part` files, even from a different bot; switch source, interrupt or delete a download; a history of completed downloads (time, average speed, source).
+- **Servers tab**: persistent connections to every known network, shared by downloads (no waiting for connect or "stay connected N seconds" rules). Connect, disconnect, edit host/port/TLS/nick/password, and read the system messages of all servers.
+- **Registered nicks**: SASL login, with a NickServ IDENTIFY fallback.
+- **Search**: xdcc.eu and xdcc.rocks, results grouped by file with numbered IDs, coloured tables.
+- **Download directory** saved as default, with a free space check.
 
 ## Installation
 
-Assuming you have the latest version of Go installed on your system, you can use the **make** command to build an executable:
+With Go 1.24 or later:
 
-```bash 
-git clone https://github.com/ostafen/xdcc-cli.git
-cd xdcc-cli
-make # this will ouput a bin/xdcc executable
+```bash
+git clone https://github.com/antonio2486/xdcc-search-tui.git
+cd xdcc-search-tui
+make # this will output a bin/xdcc executable
 ```
 
 ## Usage
-To initialize a file search, simply pass a list of keywords to the **search** subcommand like so:
 
 ```bash
-foo@bar:~$ xdcc search keyword1 keyword2 ...
+foo@bar:~$ xdcc
 ```
 
-For example, to search for the latest iso of ubuntu, you could simply write:
+1. **Search**: type some keywords and press `enter`. Results are grouped by file; the green ones have more sources. Press `/` to filter them.
+2. **Download**: `d` downloads the selected file from its first bot, `enter` lets you pick another bot. `o` changes the download directory.
+3. **Downloads tab** (`tab`): progress, speed and ETA. `x` interrupts, `s` switches bot and resumes, `r` retries, `delete` removes a partial file, `h` shows the history.
+4. **Servers tab** (`tab` again): connection state of every network and their messages. `c`/`x` connect/disconnect, `e` edits nick, password, port and TLS.
 
-```bash
-foo@bar:~$ xdcc search ubuntu iso
-```
+`shift+tab` goes back, `?` shows all keys, `q` quits.
 
-If the command succedeeds, a table, similar to the following, will be displayed:
-
-| File Name | File Size | URL |
-| :------: | :------: | :------: |
-| ubuntu-20.04-desktop-amd64.iso | 2.50GB | ... |
-| ... | ... | ... |
-
-A part from file details, each row will contain an **url** of the form irc://network/channel/bot/slot, which identifies the file on the IRC network. 
-To download one or more file, simply pass a list of url to the **get** subcommand like so:
-
-```bash
-foo@bar:~$ xdcc get url1 url2 ... [-o /path/to/an/output/directory]
-```
-Alternatively, you could also specify a .txt input file, containing a list of urls (one for each line), using the **-i** switch.
+See [USAGE.md](USAGE.md) for the full guide.
 
 ## Notes
 
-This software has been written as a development exercise and comes with no warranty. Use it at your own risk.
-Moreover, the developer is not responsible for any illecit use of it.
+This software comes with no warranty. Use it at your own risk.
+The developers are not responsible for any illicit use of it.

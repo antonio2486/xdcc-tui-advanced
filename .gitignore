@@ -1,0 +1,9 @@
+bin/
+.agy-tester-session
+
+# Personal notes and AI-assistant files (kept local, not part of the build)
+CLAUDE.md
+.claude/
+ROADMAP.md
+docs/
+.agy-tester-session

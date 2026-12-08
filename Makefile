@@ -1,3 +1,5 @@
+.PHONY: bin/xdcc
 
-bin/xdcc: ./**/*.go
-	go build -o bin/xdcc cmd/main.go
+# go build is incremental, so always run it (make cannot glob nested dirs)
+bin/xdcc:
+	go build -o bin/xdcc ./cmd

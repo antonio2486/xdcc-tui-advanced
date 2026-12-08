@@ -23,10 +23,7 @@ type IRCBot struct {
 const ircFileURLFields = 4
 
 func parseSlot(slotStr string) (int, error) {
-	if strings.HasPrefix(slotStr, "#") {
-		strconv.Atoi(strings.TrimPrefix(slotStr, "#"))
-	}
-	return strconv.Atoi(slotStr)
+	return strconv.Atoi(strings.TrimPrefix(slotStr, "#"))
 }
 
 var ErrInvalidURL = errors.New("invalid IRC url")
@@ -66,4 +63,9 @@ func (url *IRCFile) GetBot() IRCBot {
 
 func (url *IRCFile) String() string {
 	return fmt.Sprintf("irc://%s/%s/%s/%d", url.Network, url.Channel, url.UserName, url.Slot)
+}
+
+// Tag is a short label used in messages, e.g. "BotName#123".
+func (url *IRCFile) Tag() string {
+	return fmt.Sprintf("%s#%d", url.UserName, url.Slot)
 }

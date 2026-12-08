@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"xdcc-cli/xdcc"
@@ -12,6 +13,10 @@ import (
 )
 
 type XdccEuProvider struct{}
+
+// xdccEuMaxResults is the hard limit of xdcc.eu: it never returns more than
+// 1000 results and has no pagination.
+const xdccEuMaxResults = 1000
 
 const (
 	xdccEuURL             = "https://www.xdcc.eu/search.php"
@@ -43,23 +48,23 @@ func (p *XdccEuProvider) parseFields(fields []string) (*XdccFileInfo, error) {
 	return fInfo, nil
 }
 
-func (p *XdccEuProvider) Search(keywords []string) ([]XdccFileInfo, error) {
+func (p *XdccEuProvider) Search(keywords []string) ([]XdccFileInfo, bool, error) {
 	keywordString := strings.Join(keywords, " ")
-	searchkey := strings.Join(strings.Fields(keywordString), "+")
-	res, err := http.Get(xdccEuURL + "?searchkey=" + searchkey)
+	searchkey := url.QueryEscape(strings.Join(strings.Fields(keywordString), " "))
+	res, err := httpClient.Get(xdccEuURL + "?searchkey=" + searchkey)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 
 	defer res.Body.Close()
 	if res.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("status code error: %d %s", res.StatusCode, res.Status)
+		return nil, false, fmt.Errorf("status code error: %d %s", res.StatusCode, res.Status)
 	}
 
 	// Load the HTML document
 	doc, err := goquery.NewDocumentFromReader(res.Body)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 
 	fileInfos := make([]XdccFileInfo, 0)
@@ -86,5 +91,5 @@ func (p *XdccEuProvider) Search(keywords []string) ([]XdccFileInfo, error) {
 			}
 		}
 	})
-	return fileInfos, nil
+	return fileInfos, len(fileInfos) >= xdccEuMaxResults, nil
 }
