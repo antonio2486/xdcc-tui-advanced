@@ -26,6 +26,9 @@ make # this will output a bin/xdcc executable
 foo@bar:~$ xdcc
 ```
 
+![Search](screenshots/search.png)
+![Downloads](screenshots/downloads.png)
+
 1. **Search**: type some keywords and press `enter`. Results are grouped by file; the green ones have more sources. Press `/` to filter them.
 2. **Download**: `d` downloads the selected file from its first bot, `enter` lets you pick another bot. `o` changes the download directory.
 3. **Downloads tab** (`tab`): progress, speed and ETA. `x` interrupts, `s` switches bot and resumes, `r` retries, `delete` removes a partial file, `h` shows the history.
@@ -33,7 +36,9 @@ foo@bar:~$ xdcc
 
 `shift+tab` goes back, `?` shows all keys, `q` quits.
 
-See [USAGE.md](USAGE.md) for the full guide.
+Server connections are managed on their own, separately from downloads: the TUI connects to the known networks in the background, reconnects when they drop, and a download simply uses the connection that is already open.
+
+See [USER-GUIDE.md](USER-GUIDE.md) for all keys, commands and files.
 
 ## Notes
 

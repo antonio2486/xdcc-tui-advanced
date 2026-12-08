@@ -1,4 +1,4 @@
-# xdcc-cli — Quick guide
+# XDCC Search TUI — User guide
 
 ## Build
 
@@ -248,6 +248,4 @@ in the log. Use `--servers <file>` for another file.
   prints which search it uses and warns when it is more than a day old.
 - **Search results come from external indexes** and may be outdated. If the
   bot is offline or the pack has changed, the log says so.
-- **Registered nicks are not supported yet**: such channels fail with "the
-  channel requires a nick registered with NickServ".
 - **Read the log**: `less ~/.local/state/xdcc-cli/xdcc.log`.
